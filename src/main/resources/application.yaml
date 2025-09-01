@@ -1,0 +1,61 @@
+happytesting:
+  data:
+    clean-up: true
+    generation:
+      folder: target/logs/generator
+  lambda:
+    batch-size: 200
+    function:
+      lambda-function-name: some-name-v1-${happytesting.env}
+      lambda-function-name-2: some-name2-v1-${happytesting.env}
+  sns:
+    topic:
+      sns-notification-name: blah-v1-${happytesting.env}
+  sqs:
+    batch-size: 10
+    queue:
+      sqs-name: sqsname-v1-${happytesting.env}
+  s3:
+    bucket:
+      bucket-name: bucketname-v1-${happytesting.env}
+  cloudwatch:
+    log-group:
+      log-group-name: /aws/lambda/somename-v1-${happytesting.env}
+  dynamodb:
+    batch-size:
+      write: 25
+      read: 100
+  glue:
+    crawler:
+      crawler-name: crawlername-v1-${happytesting.env}
+
+spring:
+  profiles:
+    active: "@spring.profiles.active@"
+  cloud:
+    aws:
+      dynamodb:
+        table-prefix: ${happytesting.env}
+# Logging
+logging:
+  level:
+    root: info
+    org:
+      springframework:
+        test:
+          context: warn
+        boot:
+          test:
+            context: warn
+        orm: warn
+        core:
+          io:
+            support: warn
+      hibernate:
+        root: warn
+        orm:
+          jdbc:
+            bind: trace
+    net:
+      snowflake: warn
+    sql: debug

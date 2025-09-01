@@ -1,0 +1,54 @@
+<configuration>
+
+    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>%-30(%cyan(%d{yyyy-MM-dd HH:mm:ss})) %highlight(%-5level)[%blue(%t)] %-75(%cyan(%class{16}.%M:%line)) - %msg%n%throwable</pattern>
+        </encoder>
+    </appender>
+
+    <appender name="CASE_FOLDER" class="ch.qos.logback.classic.sift.SiftingAppender">
+        <discriminator>
+            <Key>testName</Key>
+            <DefaultValue>testRun</DefaultValue>
+        </discriminator>
+        <sift>
+            <appender name="FILE-${testName}"
+                      class="ch.qos.logback.core.rolling.RollingFileAppender">
+                <File>target/logs/${testName}/execution.log</File>
+                <rollingPolicy class="ch.qos.logback.core.rolling.FixedWindowRollingPolicy">
+                    <FileNamePattern>target/logs/${testName}/execution_%i.log</FileNamePattern>
+                    <MinIndex>1</MinIndex>
+                    <MaxIndex>100</MaxIndex>
+                </rollingPolicy>
+                <triggeringPolicy class="ch.qos.logback.core.rolling.SizeBasedTriggeringPolicy">
+                    <MaxFileSize>10MB</MaxFileSize>
+                </triggeringPolicy>
+                <encoder class="ch.qos.logback.classic.encoder.PatternLayoutEncoder">
+                    <charset>UTF-8</charset>
+                    <Pattern>%-20(%d{yyyy-MM-dd HH:mm:ss}) %-5level[%thread] %-50(%class{0}.%M:%line) - %msg %n</Pattern>
+                </encoder>
+            </appender>
+        </sift>
+    </appender>
+
+    <appender name="FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <File>target/logs/execution.log</File>
+        <triggeringPolicy class="ch.qos.logback.core.rolling.SizeBasedTriggeringPolicy">
+            <maxFileSize>100MB</maxFileSize>
+        </triggeringPolicy>
+        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+            <fileNamePattern>logFile.%d{yyyy-MM-dd}.log</fileNamePattern>
+            <maxHistory>1</maxHistory>
+        </rollingPolicy>
+        <encoder class="ch.qos.logback.classic.encoder.PatternLayoutEncoder">
+            <charset>UTF-8</charset>
+            <pattern>%-20(%d{yyyy-MM-dd HH:mm:ss}) %-5level[%thread] %-50(%class{0}.%M:%line) - %msg %n</pattern>
+        </encoder>
+    </appender>
+
+    <root level="INFO">
+        <appender-ref ref="CONSOLE"/>
+        <appender-ref ref="CASE_FOLDER"/>
+        <appender-ref ref="FILE"/>
+    </root>
+</configuration>

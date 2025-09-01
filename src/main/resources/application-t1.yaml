@@ -1,0 +1,31 @@
+happytesting:
+  env: t1
+  rest:
+    sales-force:
+      base-url: "placeholder_url-t1.com"
+      client-id: "xxxxxx"
+      users:
+        repertoire-operation:
+          username: "user@happytesting.com.test1"
+        repertoire-analytic:
+          username: "user.analytic@happytesting.com.test1"
+    usage-hub:
+      base-url: "base_url-t1.com/api/"
+  secrets:
+    key:
+      snowflake-connection: "xxxx-t1xxxxx"
+      oracle-connection: "xxxxxx"
+      salesforce-signing-key: "xxxxxx"
+  data:
+    source:
+      default-id: "ABS10"
+      prefix: "ATF"
+spring:
+  cloud:
+    aws:
+      endpoint:
+      region:
+        static: eu-west-1
+      credentials:
+        profile:
+          name: svcs-t

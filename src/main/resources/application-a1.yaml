@@ -1,0 +1,31 @@
+happytesting:
+  env: a1
+  rest:
+    sales-force:
+      base-url: "placeholder.com"
+      client-id: "xxxxxxx"
+      users:
+        user-role-placeholder:
+          username: "xxxxx"
+        user-role-placeholder-2:
+          username: "xxxxx"
+    some-application:
+      base-url: "https://placeholder-a1.dev.com/api/"
+  secrets:
+    key:
+      snowflake-connection: "/datastore/snowflake/odp/a1/automated_testing"
+      oracle-connection: "/datasource/oracle/dev1rep/rmint"
+      salesforce-signing-key: "/automation/salesforce/dev1/auth"
+  data:
+    source:
+      default-id: "ABS10"
+      prefix: "ATF"
+spring:
+  cloud:
+    aws:
+      endpoint:
+      region:
+        static: eu-west-1
+      credentials:
+        profile:
+          name: svcsa
